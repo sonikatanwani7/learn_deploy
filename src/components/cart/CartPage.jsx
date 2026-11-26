@@ -2,8 +2,8 @@ import { CartRow } from "./CartRow";
 import { CartSummary } from "./CartSummary";
 import { useCart } from "../../context/CartContext";
 import { useSelector } from "react-redux";
-import { selectAllProducts } from "../../store/ProductsSlice";
-import { selectProductsStatus } from "../../store/ProductsSlice";
+import { selectAllProducts } from "../../store/productsSlice";
+import { selectProductsStatus } from "../../store/productsSlice";
 
 export default function CartPage() {
   const { cartItems } = useCart();

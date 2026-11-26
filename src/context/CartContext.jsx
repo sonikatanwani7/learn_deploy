@@ -6,16 +6,16 @@ export function CartProvider({ children }) {
 const CART_KEY = "cartItems";
 function readCart() {
   try {
-    const saved = localStorage.getItem(CART_KEY); // a string, or null
+    const saved = localStorage.getItem(CART_KEY); 
     if (!saved) return [];
-    const parsed = JSON.parse(saved);             // throws if the text is invalid
-    return Array.isArray(parsed) ? parsed : [];   // check the PARSED value
+    const parsed = JSON.parse(saved);            
+    return Array.isArray(parsed) ? parsed : [];   
   } catch {
     return [];
   }
 }
 
-const [cartItems, setCartItems] = useState(readCart);   // no () after readCart
+const [cartItems, setCartItems] = useState(readCart);  
 
 
   function addItem(id) {
