@@ -3,11 +3,20 @@ import { createContext, useContext, useState, useEffect } from "react";
 export const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState(
-    Array.isArray(localStorage.getItem("cartItems"))
-      ? JSON.parse(localStorage.getItem("cartItems"))
-      : [],
-  );
+const CART_KEY = "cartItems";
+function readCart() {
+  try {
+    const saved = localStorage.getItem(CART_KEY); // a string, or null
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);             // throws if the text is invalid
+    return Array.isArray(parsed) ? parsed : [];   // check the PARSED value
+  } catch {
+    return [];
+  }
+}
+
+const [cartItems, setCartItems] = useState(readCart);   // no () after readCart
+
 
   function addItem(id) {
     const foundItem = cartItems?.find((item) => item.id == id);
