@@ -1,6 +1,6 @@
 import "./ProductDetail.css";
 import { useSelector } from "react-redux";
-import { selectAllProducts } from "../../store/ProductsSlice";
+import { selectAllProducts } from "../../store/productsSlice";
 import { useLocation, useParams } from "react-router-dom";
 import Accordion from "../accordion/Accordion";
 import { useCart } from "../../context/CartContext";

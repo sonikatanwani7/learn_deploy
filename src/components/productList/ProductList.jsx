@@ -1,7 +1,7 @@
 import "./ProductList.css";
 import Filter from "../filter/Filter";
 import Sort from "../sort/Sort";
-import { selectAllProducts } from "../../store/ProductsSlice";
+import { selectAllProducts } from "../../store/productsSlice";
 import { useState, useMemo } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { Link } from "react-router-dom";

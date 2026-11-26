@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import {
   selectAllProducts,
   selectProductsStatus,
-} from "../../store/ProductsSlice";
+} from "../../store/productsSlice";
 import searchHelper from "../../utils/searchHelper";
 
 export default function SearchResult() {
